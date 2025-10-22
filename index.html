@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovely Quotes by Yathin.Majji </title>
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Unicode', 'Lucida Handwriting', sans-serif;
+    background: #ffe4e1;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Floating hearts interactive in top */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: pink;
+    transform: rotate(45deg);
+    animation: float 8s linear infinite;
+    z-index: 0;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.heart:hover { transform: scale(1.5) rotate(45deg); }
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: pink;
+    border-radius: 50%;
+}
+.heart::before { top:-10px; left:0; }
+.heart::after { left:10px; top:0; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(45deg) scale(0.5); opacity:0.5; }
+    50% { opacity:1; }
+    100% { transform: translateY(-150px) rotate(45deg) scale(1); opacity:0; }
+}
+
+/* Header / Taskbar */
+header {
+    background-color: #d81b60;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+header h1 {
+    font-family: 'Lucida Handwriting', 'Lucida Sans', cursive;
+    font-size: 2rem;
+}
+header .quote-msg { font-size: 1rem; font-style: italic; margin-left:20px; }
+
+/* Socials */
+.socials a {
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    margin-left:15px;
+    transition: transform 0.3s;
+    display:flex;
+    align-items:center;
+}
+.socials a:hover { transform: scale(1.2); }
+.socials svg { margin-right:5px; vertical-align:middle; }
+
+/* Quotes container */
+.quote-container {
+    max-width:700px;
+    margin: 20px auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    padding:0 15px;
+    position: relative;
+    z-index:10;
+}
+
+/* Quote card */
+.quote-card {
+    background-color: #d81b60;
+    color:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.quote-card:hover { transform: translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.3); }
+.quote-card p { font-size:1.2rem; margin-bottom:15px; }
+
+/* Quote actions */
+.quote-actions {
+    display:flex;
+    gap:15px;
+    font-size:0.9rem;
+    align-items:center;
+}
+.quote-actions button {
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition: transform 0.3s;
+}
+.quote-actions button:hover { transform: scale(1.2); }
+
+/* Footer */
+footer {
+    text-align:center;
+    margin:40px 0;
+    font-size:1rem;
+    position: relative;
+    z-index:10;
+}
+footer a { color:#d81b60; text-decoration:none; font-weight:bold; }
+
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Lovely Quotes</h1>
+        <div class="quote-msg">By Yathin 💖</div>
+    </div>
+    <div class="socials">
+        <a href="https://wa.me/+918367648581" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white">
+                <path d="M20.52 3.48C18.11 1.07 14.71 0 11.17 0 4.97 0 0 4.97 0 11.17c0 1.97.52 3.87 1.5 5.54L0 24l7.36-1.5c1.64.99 3.55 1.5 5.48 1.5 6.21 0 11.18-4.97 11.18-11.18 0-3.54-1.07-6.94-3.5-9.54zm-9.35 18.21c-1.77 0-3.51-.48-5.03-1.38l-.36-.22-4.36.88.92-4.24-.24-.36C1.35 15.15.87 13.42.87 11.65c0-5.34 4.35-9.7 9.7-9.7 2.59 0 5.03 1.01 6.87 2.85 1.84 1.83 2.84 4.28 2.84 6.87 0 5.34-4.36 9.69-9.7 9.69zm5.43-7.69c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15s-.78.97-.96 1.17c-.18.2-.36.22-.66.07-.3-.15-1.27-.47-2.42-1.49-.89-.79-1.49-1.76-1.67-2.06-.18-.3-.02-.46.13-.61.14-.14.3-.36.45-.54.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.68-1.63-.93-2.24-.24-.59-.49-.51-.68-.52-.18-.01-.37-.01-.56-.01-.18 0-.48.07-.73.36s-.96.94-.96 2.29c0 1.34.98 2.64 1.12 2.82.15.18 1.93 2.94 4.68 4.12.65.28 1.16.45 1.56.58.66.22 1.27.19 1.75.12.53-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.07-.12-.25-.18-.53-.33z"/>
+            </svg>
+            WhatsApp
+        </a>
+        <br>
+        <a href="https://instagram.com/________myk____________" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white">
+                <path d="M12 2.16c3.204 0 3.584.012 4.85.07 1.17.056 1.96.248 2.417.415a4.915 4.915 0 011.77 1.04 4.92 4.92 0 011.04 1.77c.167.457.36 1.247.415 2.417.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.248 1.96-.415 2.417a4.918 4.918 0 01-1.04 1.77 4.918 4.918 0 01-1.77 1.04c-.457.167-1.247.36-2.417.415-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.96-.248-2.417-.415a4.918 4.918 0 01-1.77-1.04 4.918 4.918 0 01-1.04-1.77c-.167-.457-.36-1.247-.415-2.417C2.172 15.584 2.16 15.204 2.16 12s.012-3.584.07-4.85c.056-1.17.248-1.96.415-2.417a4.918 4.918 0 011.04-1.77 4.918 4.918 0 011.77-1.04c.457-.167 1.247-.36 2.417-.415C8.416 2.172 8.796 2.16 12 2.16zm0-2.16C8.74 0 8.332.013 7.052.072 5.78.13 4.83.342 4.06.634c-.8.308-1.48.72-2.15 1.39a6.897 6.897 0 00-1.39 2.15C.342 5.17.13 6.12.072 7.392.013 8.672 0 9.08 0 12c0 2.92.013 3.328.072 4.608.058 1.272.27 2.222.562 2.992a6.897 6.897 0 001.39 2.15c.67.67 1.35 1.082 2.15 1.39.77.292 1.72.504 2.992.562C8.332 23.987 8.74 24 12 24s3.668-.013 4.948-.072c1.272-.058 2.222-.27 2.992-.562a6.897 6.897 0 002.15-1.39 6.897 6.897 0 001.39-2.15c.292-.77.504-1.72.562-2.992.059-1.28.072-1.688.072-4.948s-.013-3.668-.072-4.948c-.058-1.272-.27-2.222-.562-2.992a6.897 6.897 0 00-1.39-2.15 6.897 6.897 0 00-2.15-1.39c-.77-.292-1.72-.504-2.992-.562C15.668.013 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/>
+            </svg>
+            Instagram
+        </a>
+    </div>
+</header>
+
+<div class="quote-container" id="quoteContainer">
+    <!-- Example quotes by Mr.Yathin -->
+    <div class="quote-card">
+        <p>When I am with you , i enjoy each and every moment.<br> But when you aren't behind me I feel like someone pushed me from the back side or stabbed me with the knife from the backside</p>
+        <div class="quote-actions">
+            <button onclick="likeQuote(0, this)">❤️ 0</button>
+            <button onclick="commentQuote(0)">💬 0</button>
+        </div>
+    </div>
+    <div class="quote-card">
+        <p>Just like how the sea waves always stay together, let's be like that</p>
+        <div class="quote-actions">
+            <button onclick="likeQuote(1, this)">❤️ 0</button>
+            <button onclick="commentQuote(1)">💬 0</button>
+        </div>
+    </div>
+        <div class="quote-card">
+        <p>Wherever you go, I will be with you. <br>Just like your shadow never leaves you</p>
+        <div class="quote-actions">
+            <button onclick="likeQuote(2, this)">❤️ 0</button>
+            <button onclick="commentQuote(2)">💬 0</button>
+        </div>
+    </div>
+        <div class="quote-card">
+            <p>Why do you always be alone whenever you come to the beach ??? <br>
+              Because I always think about how people will forget us one day , just like how the waves takes over the sand and erases what's written on it</p>
+        <div class="quote-actions">
+            <button onclick="likeQuote(3, this)">❤️ 0</button>
+            <button onclick="commentQuote(3)">💬 0</button>
+        </div>
+    </div>
+        <div class="quote-card">
+            <p>After coming from the clg , I am completely fatigued with the clg time table and took a rest for sometime <br>
+              I woke up with a pop sound which my phone produced.. suddenly when I saw that message tears shed from my eyes 👀. <br>
+              See , u will see tomorrow sunrises outside..
+              But when you touch ur phone , you won't find any sms from me</p>
+        <div class="quote-actions">
+            <button onclick="likeQuote(4, this)">❤️ 0</button>
+            <button onclick="commentQuote(4)">💬 0</button>
+        </div>
+    </div>
+        <div class="quote-card">
+        <p>He loved her , she dumped him <br>
+          He was about to surprise, she left a shock <br>
+          Even though she ignored him , he didn't ignore her <br>
+          He loves her, she hates him.<br>
+          He is sad , she is elated.<br>
+          He wants her back , but she don't want to be with him.<br>
+          He suffered a lot because of her even though he didn't express his anger towards her.<br>
+          He thought it's his endeavour but not</p>
+        <div class="quote-actions">
+            <button onclick="likeQuote(5, this)">❤️ 0</button>
+            <button onclick="commentQuote(5)">💬 0</button>
+        </div>
+</div>
+
+<footer>
+    💌 Want to share your love quotes or review mine? <a href="https://wa.me/836748581" target="_blank">Text me on WhatsApp</a>
+    <br>
+    <br>
+    Support me by following my Instagram Channel:-
+  <a href="https://instagram.com/________myk____________" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white">
+                <path d="M12 2.16c3.204 0 3.584.012 4.85.07 1.17.056 1.96.248 2.417.415a4.915 4.915 0 011.77 1.04 4.92 4.92 0 011.04 1.77c.167.457.36 1.247.415 2.417.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.248 1.96-.415 2.417a4.918 4.918 0 01-1.04 1.77 4.918 4.918 0 01-1.77 1.04c-.457.167-1.247.36-2.417.415-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.96-.248-2.417-.415a4.918 4.918 0 01-1.77-1.04 4.918 4.918 0 01-1.04-1.77c-.167-.457-.36-1.247-.415-2.417C2.172 15.584 2.16 15.204 2.16 12s.012-3.584.07-4.85c.056-1.17.248-1.96.415-2.417a4.918 4.918 0 011.04-1.77 4.918 4.918 0 011.77-1.04c.457-.167 1.247-.36 2.417-.415C8.416 2.172 8.796 2.16 12 2.16zm0-2.16C8.74 0 8.332.013 7.052.072 5.78.13 4.83.342 4.06.634c-.8.308-1.48.72-2.15 1.39a6.897 6.897 0 00-1.39 2.15C.342 5.17.13 6.12.072 7.392.013 8.672 0 9.08 0 12c0 2.92.013 3.328.072 4.608.058 1.272.27 2.222.562 2.992a6.897 6.897 0 001.39 2.15c.67.67 1.35 1.082 2.15 1.39.77.292 1.72.504 2.992.562C8.332 23.987 8.74 24 12 24s3.668-.013 4.948-.072c1.272-.058 2.222-.27 2.992-.562a6.897 6.897 0 002.15-1.39 6.897 6.897 0 001.39-2.15c.292-.77.504-1.72.562-2.992.059-1.28.072-1.688.072-4.948s-.013-3.668-.072-4.948c-.058-1.272-.27-2.222-.562-2.992a6.897 6.897 0 00-1.39-2.15 6.897 6.897 0 00-2.15-1.39c-.77-.292-1.72-.504-2.992-.562C15.668.013 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/>
+            </svg>
+            Instagram
+        </a>
+</footer>
+
+<script>
+// Floating hearts in top
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.top = Math.random() * 100 + 'px'; // top area only
+    heart.style.width = heart.style.height = (10 + Math.random() * 20) + 'px';
+    heart.style.backgroundColor = `hsl(${Math.random()*30 + 330}, 100%, 80%)`;
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart, 400);
+
+// Like & comment functionality
+let quotes = JSON.parse(localStorage.getItem('quotes')) || [
+    { likes:0, comments:[] },
+    { likes:0, comments:[] }
+];
+const quoteContainer = document.getElementById('quoteContainer');
+
+function displayQuotes() {
+    const cards = quoteContainer.querySelectorAll('.quote-card');
+    cards.forEach((card, index) => {
+        const btns = card.querySelectorAll('.quote-actions button');
+        btns[0].innerText = `❤️ ${quotes[index].likes}`;
+        btns[1].innerText = `💬 ${quotes[index].comments.length}`;
+    });
+}
+
+function likeQuote(index, button){
+    quotes[index].likes +=1;
+    localStorage.setItem('quotes', JSON.stringify(quotes));
+    displayQuotes();
+    // Floating heart on like
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    const rect = button.getBoundingClientRect();
+    heart.style.left = rect.left + 'px';
+    heart.style.top = rect.top + 'px';
+    heart.style.width = heart.style.height = '20px';
+    heart.style.backgroundColor = '#ff69b4';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1000);
+}
+
+function commentQuote(index){
+    const comment = prompt("Write your comment:");
+    if(comment){
+        quotes[index].comments.push(comment);
+        localStorage.setItem('quotes', JSON.stringify(quotes));
+        displayQuotes();
+    }
+}
+
+displayQuotes();
+</script>
+
+</body>
+</html>
